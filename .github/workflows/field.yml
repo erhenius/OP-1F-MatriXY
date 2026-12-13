@@ -1,0 +1,50 @@
+name: Field pack
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'presets/**'
+      - 'build.py'
+      - 'recipe.json'
+      - '.github/workflows/field.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  blackfin:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: LaP0573/open-field
+          ref: 4c3f408cb63a356295971354ff3aa857a8bae1c3
+          path: sdk
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: etcetc000/open-xy
+          ref: f10f6bdc397b2766bb02ee68041687fcc478bdd1
+          path: sdk/open-xy
+          persist-credentials: false
+      - name: Fetch the pinned Blackfin compiler
+        run: python sdk/open-xy/sdk.py toolchain fetch
+      - name: Build, relocate and check matriXY
+        run: python -IB build.py --open-field sdk --out build/matrixy.pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matrixy-bf707
+          path: build/matrixy.pack
+          if-no-files-found: error
+      - name: Run the Open-Field tests
+        working-directory: sdk
+        run: python -IB -m unittest discover -s tools/tests
