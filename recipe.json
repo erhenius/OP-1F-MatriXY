@@ -1,0 +1,140 @@
+{
+  "about": "Liminal Operator matriXY. Connect three pins on an eight by eight matrix. T1 shows the routes in colour.",
+  "name": "matrixy",
+  "version": 1,
+  "interface": 1,
+  "build": "matrixy",
+  "sources": [
+    "src/matrixy.cpp",
+    "card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "mx_frame",
+    "pick": null,
+    "pictures": false,
+    "input": null,
+    "folders": [],
+    "asks": [
+      {
+        "kind": "engine",
+        "name": "matrixy",
+        "stereo": false,
+        "cycles": 40000,
+        "voice_bytes": 2560,
+        "voice_align": 32,
+        "render": "mx_render",
+        "reset": "mx_reset",
+        "shown": "mx_shown",
+        "params": [
+          {
+            "name": "x1",
+            "low": 0,
+            "high": 32767,
+            "start": 5462
+          },
+          {
+            "name": "y1",
+            "low": 0,
+            "high": 32767,
+            "start": 5462
+          },
+          {
+            "name": "tilt",
+            "low": 0,
+            "high": 32767,
+            "start": 9011
+          },
+          {
+            "name": "snap",
+            "low": 0,
+            "high": 32767,
+            "start": 13107
+          },
+          {
+            "name": "x2",
+            "low": 0,
+            "high": 32767,
+            "start": 1822
+          },
+          {
+            "name": "y2",
+            "low": 0,
+            "high": 32767,
+            "start": 1822
+          },
+          {
+            "name": "x3",
+            "low": 0,
+            "high": 32767,
+            "start": 1822
+          },
+          {
+            "name": "y3",
+            "low": 0,
+            "high": 32767,
+            "start": 1822
+          }
+        ],
+        "sounds": [
+          {
+            "name": "init",
+            "file": "presets/init.json"
+          },
+          {
+            "name": "kick drum",
+            "file": "presets/kick-drum.json"
+          },
+          {
+            "name": "noise snare",
+            "file": "presets/noise-snare.json"
+          },
+          {
+            "name": "pew pew",
+            "file": "presets/pew-pew.json"
+          },
+          {
+            "name": "bouncing ball",
+            "file": "presets/bouncing-ball.json"
+          },
+          {
+            "name": "glass bell",
+            "file": "presets/glass-bell.json"
+          },
+          {
+            "name": "wobble bass",
+            "file": "presets/wobble-bass.json"
+          },
+          {
+            "name": "slow drone",
+            "file": "presets/slow-drone.json"
+          },
+          {
+            "name": "growl",
+            "file": "presets/growl.json"
+          },
+          {
+            "name": "broken radio",
+            "file": "presets/broken-radio.json"
+          },
+          {
+            "name": "chaos garden",
+            "file": "presets/chaos-garden.json"
+          },
+          {
+            "name": "chiptune",
+            "file": "presets/chiptune.json"
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
