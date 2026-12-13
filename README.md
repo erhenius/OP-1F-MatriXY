@@ -6,7 +6,7 @@ Patch three pins on an 8 × 8 grid. Each pin connects a source to a destination.
 
 [Download matrixy.pack](https://github.com/erhenius/OP-1F-MatriXY/raw/main/matrixy.pack) · [Player guide](manual.md) · [Build and test](docs/port.md)
 
-**Hardware test candidate.** Built for OP-1 field OS 1.7.3 with Open-Field 0.50, base 76. Playback, peak CPU use and display performance still need a check on a physical Field.
+**Hardware test candidate.** Built for OP-1 field OS 1.7.3 with Open-Field 0.50, base 76. The [standard BF707 build and SDK tests](https://github.com/erhenius/OP-1F-MatriXY/actions/runs/49173664390) passed. Playback, peak CPU use and display performance still need a check on a physical Field.
 
 ![Three pins route saw to pitch, envelope to cutoff and LFO to crush](docs/terrain.png)
 
@@ -25,7 +25,15 @@ The peaks show each route’s contribution for the most recent voice. A slow mod
 
 ## Installation
 
-Use the [Open-Field installer](https://lap0573.github.io/open-field/) and add the downloaded pack as a local pack. Follow the installer’s instructions for your device. This repository contains the synth and its twelve sounds. It contains no OS image.
+Use the [Open-Field installer](https://lap0573.github.io/open-field/), select **+ add your own** and choose **matrixy.pack**. Follow the installer’s instructions for your device. This repository contains the synth and its twelve sounds. It contains no OS image.
+
+## Pack verification
+
+The checked-in pack comes from the Windows BF707 job on [a21fe0c](https://github.com/erhenius/OP-1F-MatriXY/commit/a21fe0cb87f6b282d19947ad6ea569a64a5af2a1). The optional Linux build uses a different compiler.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| matrixy.pack | 22,260 | `03ea4068b1d77150881341799d53c97206555358dad01ca8f887419f09e25be5` |
 
 ## Credits
 
